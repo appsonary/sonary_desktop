@@ -1,0 +1,109 @@
+/* Tokens do Sonary Web — mapeamento 1:1 de sonary_app/theme.ts + DESIGN.md (§7.1). */
+:root {
+  --font-roboto: "Roboto";
+  /* Fundos & superfícies */
+  --color-background: #030303;
+  --color-surface: #0f0f0f;
+  --color-card: #181818;
+  --color-elevated: #212121;
+  --color-chip-inactive: #1d1d1d;
+  --color-chip-hover: #2b2b2b;
+  --color-chip-active: #ffffff;
+  --color-hover: #282828;
+  --color-active: #333333;
+  --color-additive: rgba(255, 255, 255, 0.1);
+  /* Bordas */
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
+  --color-border-elevated: #282828;
+  /* Marca */
+  --color-brand: #ff0000;
+  --color-brand-hover: #d60000;
+  --color-brand-accent: #ffffff;
+  /* Vermelho legível em texto pequeno (faixa ativa, equalizador) */
+  --color-brand-text: #ff4e45;
+  /* Texto */
+  --color-text: #ffffff;
+  --color-text-secondary: #aaaaaa;
+  --color-text-muted: #717171;
+  --color-text-inverse: #030303;
+  /* Feedback */
+  --color-success: #2ba640;
+  --color-danger: #ff4e45;
+  --color-warning: #ffc107;
+  --color-info: #2196f3;
+  /* Overlays */
+  --color-overlay-dark: rgba(0, 0, 0, 0.5);
+  --color-overlay-scrub: rgba(0, 0, 0, 0.85);
+  --color-atmo-red: rgba(255, 0, 0, 0.12);
+  --color-atmo-top: rgba(40, 20, 25, 0.35);
+  /* Skeleton (únicos cinzas extra permitidos, de theme.ts) */
+  --color-skeleton-base: #1a1a1a;
+  --color-skeleton-highlight: #262626;
+  /* Tipografia */
+  --font-base: var(--font-roboto), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-hero: 72px;
+  --lh-hero: 76px;
+  --fs-page: 32px;
+  --lh-page: 38px;
+  --fs-display: 28px;
+  --lh-display: 34px;
+  --fs-section: 22px;
+  --lh-section: 28px;
+  --fs-card: 16px;
+  --lh-card: 22px;
+  --fs-track: 14px;
+  --lh-track: 20px;
+  --fs-caption: 12px;
+  --lh-caption: 16px;
+  --fs-badge: 11px;
+  --fs-micro: 10px;
+  /* Raios */
+  --radius-track: 4px;
+  --radius-card: 8px;
+  --radius-chip: 8px;
+  --radius-dialog: 12px;
+  --radius-sheet: 16px;
+  --radius-full: 9999px;
+  /* Espaçamento (escala 4/8) */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 20px;
+  --space-xxl: 24px;
+  --space-3xl: 32px;
+  --space-huge: 48px;
+  --space-massive: 64px;
+  /* Dimensões */
+  --player-bar-h: 80px;
+  --bottom-nav-h: 56px;
+  --sidebar-collapsed: 72px;
+  --sidebar-expanded: 240px;
+  --thumb-track: 48px;
+  --thumb-mini: 44px;
+  --artwork-max: 340px;
+  /* Movimento */
+  --press-scale: 0.97;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-screen-out: 30ms;
+  --dur-screen-in: 65ms;
+  --dur-sheet-in: 100ms;
+  --dur-sheet-out: 90ms;
+  --dur-toast: 85ms;
+  --dur-glow-entry: 65ms;
+  --dur-crossfade: 450ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-screen-out: 0ms;
+    --dur-screen-in: 0ms;
+    --dur-sheet-in: 0ms;
+    --dur-sheet-out: 0ms;
+    --dur-toast: 0ms;
+    --dur-glow-entry: 0ms;
+    --dur-crossfade: 0ms;
+  }
+}

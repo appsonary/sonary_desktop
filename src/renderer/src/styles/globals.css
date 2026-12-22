@@ -1,0 +1,339 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme inline {
+  --color-background: var(--color-background);
+  --color-surface: var(--color-surface);
+  --color-card: var(--color-card);
+  --color-elevated: var(--color-elevated);
+  --color-chip: var(--color-chip-inactive);
+  --color-chip-hover: var(--color-chip-hover);
+  --color-chip-active: var(--color-chip-active);
+  --color-hover: var(--color-hover);
+  --color-active: var(--color-active);
+  --color-additive: var(--color-additive);
+  --color-border: var(--color-border);
+  --color-border-subtle: var(--color-border-subtle);
+  --color-border-elevated: var(--color-border-elevated);
+  --color-brand: var(--color-brand);
+  --color-brand-hover: var(--color-brand-hover);
+  --color-brand-text: var(--color-brand-text);
+  --color-text: var(--color-text);
+  --color-secondary: var(--color-text-secondary);
+  --color-muted: var(--color-text-muted);
+  --color-inverse: var(--color-text-inverse);
+  --color-success: var(--color-success);
+  --color-danger: var(--color-danger);
+  --color-warning: var(--color-warning);
+  --color-info: var(--color-info);
+  --color-skeleton: var(--color-skeleton-base);
+  --color-skeleton-highlight: var(--color-skeleton-highlight);
+  --font-sans: var(--font-base);
+  --radius-track: var(--radius-track);
+  --radius-card: var(--radius-card);
+  --radius-chip: var(--radius-chip);
+  --radius-dialog: var(--radius-dialog);
+  --radius-sheet: var(--radius-sheet);
+  --ease-out-sonary: var(--ease-out);
+  --ease-spring-sonary: var(--ease-spring);
+  --text-hero: var(--fs-hero);
+  --text-hero--line-height: var(--lh-hero);
+  --text-page: var(--fs-page);
+  --text-page--line-height: var(--lh-page);
+  --text-display: var(--fs-display);
+  --text-display--line-height: var(--lh-display);
+  --text-section: var(--fs-section);
+  --text-section--line-height: var(--lh-section);
+  --text-card: var(--fs-card);
+  --text-card--line-height: var(--lh-card);
+  --text-track: var(--fs-track);
+  --text-track--line-height: var(--lh-track);
+  --text-caption: var(--fs-caption);
+  --text-caption--line-height: var(--lh-caption);
+  --text-badge: var(--fs-badge);
+  --text-micro: var(--fs-micro);
+}
+
+html,
+body {
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100dvh;
+  overscroll-behavior-y: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgba(255, 0, 0, 0.35);
+}
+
+/* Botões: feedback de pressão (Emil Kowalski) */
+.press {
+  transition:
+    transform 120ms var(--ease-out),
+    background-color 120ms var(--ease-out),
+    color 120ms var(--ease-out);
+}
+.press:active {
+  transform: scale(var(--press-scale));
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Skeleton shimmer */
+@keyframes sonary-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-skeleton-base) 25%,
+    var(--color-skeleton-highlight) 50%,
+    var(--color-skeleton-base) 75%
+  );
+  background-size: 200% 100%;
+  animation: sonary-shimmer 1.4s linear infinite;
+}
+
+/* Marquee */
+@keyframes sonary-marquee {
+  0%,
+  15% {
+    transform: translateX(0);
+  }
+  85%,
+  100% {
+    transform: translateX(var(--marquee-distance, 0px));
+  }
+}
+.marquee-track {
+  animation: sonary-marquee var(--marquee-duration, 8s) linear infinite alternate;
+}
+
+/* Equalizador */
+@keyframes sonary-eq {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.eq-bar {
+  transform-origin: bottom;
+  animation: sonary-eq 0.9s ease-in-out infinite;
+}
+
+/* Play bloqueado (EC-1): destaque pulsante sutil */
+@keyframes sonary-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(255, 255, 255, 0);
+  }
+}
+.pulse-attention {
+  animation: sonary-pulse 1.6s var(--ease-out) infinite;
+}
+
+/* Dialogs/sheets/menus (Radix data-state): sheetIn 100 ms / sheetOut 90 ms com --ease-out.
+   Radix aguarda o animationend antes de desmontar; com reduced-motion as durações viram 0. */
+@keyframes sonary-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sonary-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes sonary-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+@keyframes sonary-pop-out {
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+@keyframes sonary-sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes sonary-sheet-down {
+  to {
+    transform: translateY(100%);
+  }
+}
+.anim-overlay[data-state='open'] {
+  animation: sonary-fade-in var(--dur-sheet-in) var(--ease-out);
+}
+.anim-overlay[data-state='closed'] {
+  animation: sonary-fade-out var(--dur-sheet-out) var(--ease-out) forwards;
+}
+.anim-pop[data-state='open'] {
+  animation: sonary-pop-in var(--dur-sheet-in) var(--ease-out);
+}
+.anim-pop[data-state='closed'] {
+  animation: sonary-pop-out var(--dur-sheet-out) var(--ease-out) forwards;
+}
+.anim-sheet[data-state='open'] {
+  animation: sonary-sheet-up var(--dur-sheet-in) var(--ease-out);
+}
+.anim-sheet[data-state='closed'] {
+  animation: sonary-sheet-down var(--dur-sheet-out) var(--ease-out) forwards;
+}
+@media (min-width: 768px) {
+  .anim-sheet[data-state='open'] {
+    animation-name: sonary-pop-in;
+  }
+  .anim-sheet[data-state='closed'] {
+    animation-name: sonary-pop-out;
+  }
+}
+/* Menus: escalam a partir do gatilho */
+.anim-menu {
+  transform-origin: var(--radix-dropdown-menu-content-transform-origin);
+}
+.anim-menu[data-state='open'] {
+  animation: sonary-pop-in var(--dur-sheet-in) var(--ease-out);
+}
+.anim-menu[data-state='closed'] {
+  animation: sonary-pop-out var(--dur-sheet-out) var(--ease-out) forwards;
+}
+
+/* ---------- Player ---------- */
+/* Troca de ícone (Play ⇄ Pause ⇄ carregando): crossfade com escala + blur leve */
+.icon-swap {
+  opacity: 0;
+  transform: scale(0.6);
+  filter: blur(2px);
+  transition:
+    opacity 150ms var(--ease-out),
+    transform 150ms var(--ease-out),
+    filter 150ms var(--ease-out);
+}
+.icon-swap[data-on='true'] {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0);
+}
+/* Curtir: pulso só na ação do usuário */
+@keyframes sonary-heart-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.heart-pop {
+  animation: sonary-heart-pop 320ms var(--ease-out);
+}
+/* Nova faixa no MiniPlayer / nova capa no drawer */
+@keyframes sonary-track-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.anim-track-in {
+  animation: sonary-track-in 200ms var(--ease-out);
+}
+.anim-fade-in {
+  animation: sonary-fade-in 200ms var(--ease-out);
+}
+/* MiniPlayer entra subindo da base quando a primeira faixa começa */
+@keyframes sonary-mini-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(100% + 12px));
+  }
+}
+.anim-mini-in {
+  animation: sonary-mini-in 240ms var(--ease-out);
+}
+
+@keyframes sonary-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin {
+  animation: sonary-spin 0.9s linear infinite;
+}
+
+@keyframes sonary-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+.progress-indeterminate {
+  animation: sonary-indeterminate 1.2s var(--ease-out) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  .icon-swap {
+    filter: none;
+    transform: none;
+  }
+  .marquee-track,
+  .eq-bar,
+  .skeleton,
+  .pulse-attention {
+    animation: none !important;
+  }
+}
+
+/* Barra de rolagem discreta no tema escuro */
+html {
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+  scrollbar-width: thin;
+}
